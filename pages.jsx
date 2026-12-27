@@ -1,15 +1,15 @@
 import {Link} from 'react-router-dom';import {UserRound,Music,TrendingUp,CalendarDays} from 'lucide-react'
-import {photos,prices,detail,brand} from './data';import {Head,Photo,Services,Tutors,Clarinet} from './ui'
+import {photos,prices,detail,brand} from './data';import {Head,Photo,Services,Tutors,Programme} from './ui'
 const why=[['Personalised learning','Shaped to your goals and pace.'],['Experienced instruction','From a practising musician.'],['Structured progression','Clear goals, lesson by lesson.'],['Flexible scheduling','Fits school, work and family.']]
 const Tutor=()=><>{photos.studio&&<Photo src={photos.studio} alt="Inside the music studio" className="h-72 md:h-[28rem]"/>}
 <section className="bg-white sec"><div className="wrap"><h2>Meet your tutor</h2><Tutors/></div></section></>
 export const Home=()=><>
 <section className="bg-navy text-ivory"><div className="wrap py-20 md:py-32 grid md:grid-cols-[3fr_2fr] gap-14 items-center"><div><h1>Discover your musical potential.</h1><p className="mt-7 mb-10 max-w-lg text-lg text-ivory/80">Private clarinet tuition in Sydney for children, adult beginners and experienced players, building confidence, technique and a lasting love of music.</p><p className="!-mt-4 !mb-8 text-sm text-gold">From ${prices[0][1]} · All ages · In Sydney</p><div className="flex flex-wrap items-center gap-6"><Link className="btn !bg-gold !border-gold !text-navy hover:!bg-ivory" to="/contact">Book your first lesson</Link><a className="link !text-ivory" href="#lessons" onClick={e=>{e.preventDefault();document.getElementById('lessons').scrollIntoView({behavior:'smooth'})}}>See lessons and fees</a></div></div>
-{photos.hero?<Photo src={photos.hero} alt="Clarinet lesson in the studio" className="aspect-[4/5]"/>:<Clarinet/>}</div></section>
+{photos.hero?<Photo src={photos.hero} alt="Clarinet lesson in the studio" className="aspect-[4/5]"/>:<Programme/>}</div></section>
 <section className="wrap sec split"><h2>Music education, personalised.</h2><dl className="grid sm:grid-cols-2 gap-x-10 gap-y-9">{why.map(([t,d])=><div key={t} className="border-t border-gold pt-4"><dt className="font-serif text-xl text-navy mb-1">{t}</dt><dd>{d}</dd></div>)}</dl></section>
 {photos.tutor&&<Tutor/>}
 <section id="lessons" className="wrap pb-24 scroll-mt-24"><h2>Lessons</h2><Services/>
-<div className="bg-grey mt-12 p-8 md:p-10 flex flex-wrap items-end justify-between gap-8">{prices.map(([m,p])=><p key={m}><span className="block font-serif text-4xl text-navy">${p}</span>{m} minutes</p>)}<div><Link className="btn" to="/contact">Book your first lesson</Link><p className="text-sm mt-2">Illustrative launch pricing</p></div></div></section>
+<div className="fees mt-14 max-w-xl mx-auto text-center">{prices.map(([m,p])=><p key={m} className="leader"><span>{m} minutes</span><i/><b>${p}</b></p>)}<Link className="btn mt-8" to="/contact">Book your first lesson</Link><p className="text-sm mt-3">Illustrative launch pricing</p></div></section>
 {!photos.tutor&&<Tutor/>}
 <section className="wrap sec split"><h2>Your first steps</h2><ol>{['Send an enquiry','Talk about your goals','Book your first lesson','Start playing'].map((s,i)=><li key={s} className="flex items-baseline gap-6 border-b border-navy/15 py-5 font-serif text-xl"><span className="text-[#7d6534] w-5">{i+1}</span>{s}</li>)}</ol></section>
 <section className="bg-navy text-ivory sec text-center"><div className="wrap"><h2>Begin your musical journey.</h2><p className="mb-9 max-w-md mx-auto text-ivory/80">A first note or a refined performance: tell us where you’d like to go.</p><Link className="btn !bg-gold !border-gold !text-navy hover:!bg-ivory" to="/contact">Book your first lesson</Link></div></section></>
