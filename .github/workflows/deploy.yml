@@ -1,0 +1,34 @@
+name: Deploy site
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Put source files in src
+        run: |
+          mkdir -p src
+          for f in main.jsx data.js pages.jsx ui.jsx Contact.jsx index.css; do
+            if [ -f "$f" ]; then mv "$f" src/; fi
+          done
+      - name: Make page links work on GitHub Pages
+        run: sed -i 's/BrowserRouter/HashRouter/g' src/main.jsx
+      - run: npm ci
+      - run: npx vite build --base=/${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: pages
+        uses: actions/deploy-pages@v4
