@@ -16,3 +16,25 @@ p{text-wrap:pretty}
 input,select,textarea{@apply block w-full bg-white border border-navy/25 p-3 mt-1}
 :focus-visible{outline:2px solid #B89A62;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Phone spacing */
+@media (max-width:767px){
+.wrap{padding-inline:1.25rem}
+.sec{padding-block:3.25rem}
+h1{font-size:2.35rem}
+h2{font-size:1.75rem;margin-bottom:1.25rem}
+.split{gap:.5rem}
+.bg-navy>.wrap.grid{padding-block:2.75rem;gap:2rem}
+.bg-navy>.wrap.grid svg{height:14rem}
+.bg-navy>.wrap.grid .btn{width:100%;text-align:center}
+header>.wrap{padding-block:2.75rem}
+dl.grid{gap:1.25rem}
+#lessons{padding-bottom:3.25rem}
+#lessons article{padding-block:1.25rem;gap:.5rem}
+#lessons>.bg-grey{margin-top:1.5rem;padding:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center}
+#lessons>.bg-grey>div{grid-column:1/-1}
+#lessons>.bg-grey .btn{width:100%}
+ol li{padding-block:.9rem}
+footer>.wrap{padding-block:2.5rem;gap:1.5rem}
+footer a{padding-block:.3rem}
+}
