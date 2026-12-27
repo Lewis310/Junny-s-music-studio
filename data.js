@@ -1,5 +1,7 @@
 // Edit business details, prices, tutors and photos here
-export const brand={name:"Junny's Music Studio",email:"hello@example.com",phone:"0400 000 000",area:"Sydney, NSW"}
+export const brand={name:"Junny's Music Studio",email:"hello@example.com",phone:"0400 000 000",area:"Sydney, NSW",
+// Add a real mobile number to show tap-to-call and tap-to-text links
+mobile:""}
 export const prices=[[30,50],[45,70],[60,85]]
 export const instruments=["Clarinet","Flute","Saxophone","Other"]
 export const levels=["Complete beginner","Beginner","Intermediate","Advanced"]
